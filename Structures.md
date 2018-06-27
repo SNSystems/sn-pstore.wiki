@@ -57,7 +57,7 @@ leaves | 8*n | Each entry is an 8 byte pstore address, the number of entries is 
 
 Fragments are stored as a compressed sparse array of offsets where each offset is a reference to the corresponding section's contents. The sparse array uses the same scheme as described in "Fast and Space Efficient Trie Searches", Bagwell [2000]. In brief, each bit of a 64-bit integer represents the presense of absence of the corresponding array index; the population count of the value enables the absolute index of any available element to be easily calculated. 
 
-![Fragment Structure](./fragment.svg)
+![Fragment Structure](https://raw.githubusercontent.com/wiki/SNSystems/pstore/images/fragment.svg?sanitize=true)
 
 ### Section array
 The section array header is a variable-length structure which consists of a sparse array of offsets for the section data. The offsets are a positive number of bytes from the start of the section array structure. The number of elements in the array is equal to the population counts of the `bitmap` field. 
