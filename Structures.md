@@ -55,7 +55,7 @@ leaves | 8*n | Each entry is an 8 byte pstore address, the number of entries is 
 ## Program Repository Structures
 ## Fragments
 
-Fragments are stored as a compressed sparse array of offsets where each offset is a reference to the corresponding section's contents. The sparse array uses the same scheme as described in "Fast and Space Efficient Trie Searches", Bagwell [2000]. In brief, each bit of a 64-bit integer represents the presense of absence of the corresponding array index; the population count of the value enables the absolute index of any available element to be easily calculated. 
+A "fragment" contains a heterogeneous array of "sections". The array itself is sparse and simply stores the offset to the instance data; the index defines the associated type. The sparse array uses the same scheme as described in "Fast and Space Efficient Trie Searches", Bagwell [2000]. In brief, each bit of a 64-bit integer represents the presense of absence of the corresponding array index; the population count of the value enables the absolute index of any available element to be easily calculated. 
 
 ![Fragment Structure](https://raw.githubusercontent.com/wiki/SNSystems/pstore/images/fragment.svg?sanitize=true)
 
@@ -65,11 +65,12 @@ The section array header is a variable-length structure which consists of a spar
 Field    | Size (bytes) | Description
 -------- | ------------ | -----------
 bitmap   | 8 | The population count of this field gives the number of members in the `offset` array. Array indices that are present have a 1 in the corresponding bit position.
-offset<sub>n</sub> | 8*n | 
+offset<sub>n</sub> | 8*n | The offset (from the fragment's address) of an instance of section data.
 
 ### Sections
 Each "section" within a fragment is given a constant index in this array. This obviously imposes a hard limit on the maximum number of sections within a fragment.
 
+#### Generic Section
 A section itself consists of three variable-length arrays:
 
 - The data array. An array of bytes making up the section payload. For example, in a "text" section these would be an individual function's instructions.
@@ -85,20 +86,23 @@ NumIFixups | 3 | The number of internal fixup records contained within this sect
 NumXFixups | 4 | The number of external fixup records contained within this section.
 DataSize   | 8 | The number of bytes of payload data containing within this section.
 
-### Internal Fixups
+##### Internal Fixups
 Internal fixups are those fixups which refer to other sections within the same fragment. Because the target fragment is known, these fixups improve performance by avoiding searches of the fragment index.
 
 Field    | Size (bytes) | Description
 -------- | ------------ | -----------
 | | 
 
-### External Fixups
+##### External Fixups
 External fixups are used to refer (by name) to other fragments within the program. They form the arcs in the program graph of which fragments are the vertices.
 
 Field    | Size (bytes) | Description
 -------- | ------------ | -----------
 | | 
 
+#### Dependents Section
+
+Dependent ticket members.
 
 ## Ticket
 
