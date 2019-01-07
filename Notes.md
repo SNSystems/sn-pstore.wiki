@@ -7,3 +7,5 @@ All strings stored in a pstore database and pass to and from pstore APIs should 
 All pstore names use snake-case (all lower-case with underscores to separate words), except for:
 - Template parameters are camel-case (the initial letter of case word is capitalized; no separators)
 - Macros are all upper-case with underscore to separate words.
+
+Member variables use a single underscore suffix.
