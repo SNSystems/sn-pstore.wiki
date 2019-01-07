@@ -2,7 +2,9 @@
 
 All strings stored in a pstore database and pass to and from pstore APIs should be UTF-8 encoded. This means that strings following any other encoding scheme must be converted before use. At the time of writing, this mostly affect the Windows port where the Windows API uses either MBCS or UTF-16.
 
-## Naming Conventions
+## Coding Conventions
+
+Layout follows the form described by the .clang-format file in the root of the git repository. The "one true brace style" is used with mandatory braces; indentation uses 4 spaces.
 
 All pstore names use snake-case (all lower-case with underscores to separate words), except for:
 - Template parameters are camel-case (the initial letter of case word is capitalized; no separators)
