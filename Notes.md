@@ -11,3 +11,5 @@ All pstore names use snake-case (all lower-case with underscores to separate wor
 - Macros are all upper-case with underscore to separate words.
 
 Member variables use a single underscore suffix.
+Use `const` generously. Tell the compiler when a quantity shouldn't change.
+Avoid passing values by non-const reference. It's surprising when calling a function whose parameter looks as though it is passed by value when it actually a modifiable reference. In source code, surprises are rarely desirable.
