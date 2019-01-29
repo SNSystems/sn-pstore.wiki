@@ -5,7 +5,7 @@
 ### Header
 Field    | Size (bytes) | Description
 -------- | ------------ | -----------
-signature1 | 4 |  The file signature is split into two pieces of four bytes each. The first of these (signature1) is an array of bytes so that the signature is easily recongisable in a hex dump, the second is a 32-bit value so that we can easily verify the machine endianness. In effect, it acts as a byte-order-mark (BOM).
+signature1 | 4 |  The file signature is split into two pieces of four bytes each. The first of these (signature1) is an array of bytes so that the signature is easily recognisable in a hex dump, the second is a 32-bit value so that we can easily verify the machine endianness. In effect, it acts as a byte-order-mark (BOM).
 signature2 | 4 | The second half of the file signature. This value is used to determine the endian-ness of the file. |
 version | 4 | A pair of 16-bit unsigned integers containing the major and minor version of the file format respectively.
 header_size | 4 | A unsigned value containing the size of this header structure. Currently always 52.
@@ -28,7 +28,7 @@ prev_generation | 8 | A pointer to the previous generation. This field forms a r
 index_records | n*8 | 
 unused2 | 4 | Unused. Always 0.
 unused3 | 4 | Unused. Always 0.
-crc | 4 | A simple crc32 of the transaction footer preceeding this one (i.e. from the start of the `signature1` field through to the end of `unused3` field. The fields of a transaction footer are not modified as the code interacts with the data store: the memory that is occupies as marked as read-only as soon as the host OS and hardware permits. Despite this guarantee it's useful to be able to ensure that the reverse-order linked list of transactions -- whose head is given by header::footer_pos is intact and that we don't have a stray pointer.
+crc | 4 | A simple crc32 of the transaction footer preceding this one (i.e. from the start of the `signature1` field through to the end of `unused3` field. The fields of a transaction footer are not modified as the code interacts with the data store: the memory that is occupies as marked as read-only as soon as the host OS and hardware permits. Despite this guarantee it's useful to be able to ensure that the reverse-order linked list of transactions -- whose head is given by header::footer_pos is intact and that we don't have a stray pointer.
 unused4 | 4 | Unused. Always 0.
 signature2 | 8 | 
 
@@ -55,7 +55,7 @@ leaves | 8*n | Each entry is an 8 byte pstore address, the number of entries is 
 ## Program Repository Structures
 ## Fragments
 
-A "fragment" contains a heterogeneous array of "sections". The array itself is sparse and simply stores the offset to the instance data; the index defines the associated type. The sparse array uses the same scheme as described in "Fast and Space Efficient Trie Searches", Bagwell [2000]. In brief, each bit of a 64-bit integer represents the presense of absence of the corresponding array index; the population count of the value enables the absolute index of any available element to be easily calculated. 
+A "fragment" contains a heterogeneous array of "sections". The array itself is sparse and simply stores the offset to the instance data; the index defines the associated type. The sparse array uses the same scheme as described in "Fast and Space Efficient Trie Searches", Bagwell [2000]. In brief, each bit of a 64-bit integer represents the presence or absence of the corresponding array index; the population count of the value enables the absolute index of any available element to be easily calculated. 
 
 ![Fragment Structure](https://raw.githubusercontent.com/wiki/SNSystems/pstore/images/fragment.svg?sanitize=true)
 
