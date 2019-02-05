@@ -53,5 +53,5 @@ Assumes that the build-wrapper-macosx-x86 and sonar-scanner tools are on the PAT
        -Dsonar.organization=snsystems \
        -Dsonar.sources=. \
        -Dsonar.exclusions='build_*/**/*,3rd_party/**/*' \
-       -Dsonar.cpd.exclusions='unittests/**/*' \
+       -Dsonar.cpd.exclusions='unittests/**/*,examples/**/*' \
        -Dsonar.login=<your-login>
