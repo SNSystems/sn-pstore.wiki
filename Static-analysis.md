@@ -1,3 +1,7 @@
+# clang-tidy
+
+If clang-tidy is on the path, the host compiler is either clang or gcc and the host OS is *not* Windows, then a set of `-tidy` targets are automatically added to the project produced by make.
+
 # Coverity
 
 Assumes that the `cov-build` tool is on the path and that you have the project's token value.
