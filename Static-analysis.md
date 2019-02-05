@@ -1,6 +1,26 @@
-== SonarCloud
+# Coverity
 
-Assumes that the build-wrapper-macosx-x86 and sonar-scanner tools are on the PATH.
+Assumes that the `cov-build` tool is on the path and that you have the project's token value.
+
+    #!/bin/bash
+    # stop on first error
+    set -e
+    set -o verbose
+
+    ./util/make_build -G Ninja -D PSTORE_EXAMPLES=Yes -o build_coverity
+    cd build_coverity
+    cov-build --dir cov-int ninja
+    tar czvf pstore.tgz cov-int
+    curl \
+        --form token=<token> \
+        --form email=<your-e-mail> \
+        --form file=@pstore.tgz \
+        --form version=`git rev-parse HEAD` \
+        https://scan.coverity.com/builds?project=SNSystems%2Fpstore
+
+# SonarCloud
+
+Assumes that the build-wrapper-macosx-x86 and sonar-scanner tools are on the PATH and that you've created a login token for the project.
 
     #!/bin/bash
     set -v
