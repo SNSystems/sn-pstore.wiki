@@ -11,7 +11,7 @@ Assumes that the `cov-build` tool is on the path and that you have the project's
     set -e
     set -o verbose
 
-    ./util/make_build -G Ninja -D PSTORE_EXAMPLES=Yes -o build_coverity
+    ./utils/make_build.py -G Ninja -D PSTORE_EXAMPLES=Yes -o build_coverity
     cd build_coverity
     cov-build --dir cov-int ninja
     tar czvf pstore.tgz cov-int
