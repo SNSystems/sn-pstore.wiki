@@ -1,5 +1,7 @@
 # Autobahn WebSocket Test Suite
 
+These notes describe use of the [Autobahn WebSocket protocol test suite](https://github.com/crossbario/autobahn-testsuite) to exercise and test the WebSocket implementation in the pstore-http library. 
+
 Create a directory to contain the test suite and results:
 
     paul@ubuntu~$ mkdir wstest
