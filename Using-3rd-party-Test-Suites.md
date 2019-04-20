@@ -57,3 +57,24 @@ Run the test suite:
     Ok, will run 517 test cases against 1 servers
 
 Once complete, there will be a directory full of files in `~/wstest/report` containg JSON and HTML result. Begin by opening `~/wstest/report/index.html`.
+
+# JSONTestSuite
+
+This note describes the use of [nst/JSONTestSuite]() to exercise and test the `pstore-json` library.
+
+Clone the JSONTestSuite repository:
+
+    paul@ubuntu:~$ git clone https://github.com/nst/JSONTestSuite.git
+
+Modify the `run_test.py` sources. There is a collection of JSON parsers that the test suite understand in a dictionary named `programs`. We must add a `pstore-json` key to the dictionary. The `commands' member of the new value should be the full path of the `pstore-json` tool.
+
+    programs = {
+        "pstore-json": {
+            "url":"https://github.com/SNSystems/pstore/",
+            "commands": [ "/Users/paul//pstore/build_linux/bin/pstore-json" ]
+         },
+         "Bash JSON.sh 2016-08-12":
+            {
+                 "url":"https://github.com/dominictarr/JSON.sh",
+
+Run the `run_test.py` tools. When complete the results can be views in `results/parsing.html`.
