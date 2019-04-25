@@ -1,6 +1,16 @@
+Table of Contents
+=================
+
+* [clang\-tidy](#clang-tidy)
+* [Coverity](#coverity)
+* [SonarCloud](#sonarcloud)
+* [KLEE](#klee)
+  * [Configuring the container](#configuring-the-container)
+  * [Running the KLEE tests](#running-the-klee-tests)
+
 # clang-tidy
 
-If clang-tidy is on the path, the host compiler is either clang or gcc and the host OS is *not* Windows, then a set of `-tidy` targets are automatically added to the project produced by make.
+If clang-tidy is on the path, the host compiler is either clang or gcc and the host OS is *not* Windows, then a set of `-tidy` targets are automatically added to the project produced by cmake.
 
 # Coverity
 
