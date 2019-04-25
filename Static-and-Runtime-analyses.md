@@ -46,8 +46,8 @@ Assumes that the build-wrapper-macosx-x86 and sonar-scanner tools are on the PAT
 
     ./utils/make_build.py -G "Unix Makefiles" -o $BUILD -D PSTORE_COVERAGE=Yes
 
-    # If not using macOS, replace with the appropriate build wrapper tool.
-    build-wrapper-macosx-x86 --out-dir $OUT_DIR make -C $BUILD -j $THREADS clean all
+    # If not using Linux, replace with the appropriate build wrapper tool.
+    build-wrapper-linux-x86-64 --out-dir $OUT_DIR make -C $BUILD -j $THREADS clean all
 
     pushd build_sonar
     find . -name \*.gcno -exec gcov {} \;
