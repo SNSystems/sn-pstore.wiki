@@ -55,3 +55,35 @@ Assumes that the build-wrapper-macosx-x86 and sonar-scanner tools are on the PAT
        -Dsonar.exclusions='build_*/**/*,3rd_party/**/*' \
        -Dsonar.cpd.exclusions='unittests/**/*,examples/**/*' \
        -Dsonar.login=<your-login>
+
+# KLEE
+
+    $ docker pull klee/klee
+    $ docker run --rm -ti --ulimit='stack=-1:-1' -v <path-to-pstore>:/home/klee/pstore klee/klee
+
+## Configuring the container
+
+The version of cmake that's included in the klee docker image is too old to build pstore so we must remove it and install a new one:
+
+1. Remove the old version:
+
+       $ sudo apt remove cmake
+       $ sudo apt purge --auto-remove cmake
+
+2. Go to the official CMake webpage, then download and extract, and install a more recent version:
+
+       $ sudo apt install wget
+       $ wget https://github.com/Kitware/CMake/releases/download/v3.13.1/cmake-3.13.1-Linux-x86_64.sh
+       $ sudo mkdir /opt/cmake
+       $ sudo sh cmake-3.13.1-Linux-x86_64.sh --prefix=/opt/cmake
+       $ export PATH=/opt/cmake/cmake-3.13.1-Linux-x86_64/bin/:$PATH
+
+## Running the KLEE tests
+
+    $ cd <path-to-pstore>
+    $ ./utils/make_build.py -o build_klee \
+        -D PSTORE_BITCODE=Yes \
+        -D PSTORE_DISABLE_UINT128_T=Yes \
+        -D CMAKE_C_COMPILER=clang \
+        -D CMAKE_CXX_COMPILER=clang++
+    $ make -j 4 -C build_klee pstore-klee-run-all
