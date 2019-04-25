@@ -69,7 +69,10 @@ Assumes that the build-wrapper-macosx-x86 and sonar-scanner tools are on the PAT
 # KLEE
 
     $ docker pull klee/klee
-    $ docker run --rm -ti --ulimit='stack=-1:-1' -v <path-to-pstore>:/home/klee/pstore klee/klee
+    $ docker run --rm -ti \
+        --ulimit='stack=-1:-1' \
+        -v <path-to-pstore>:/home/klee/pstore \
+        klee/klee
 
 ## Configuring the container
 
