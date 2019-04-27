@@ -66,7 +66,7 @@ Clone the JSONTestSuite repository:
 
     paul@ubuntu:~$ git clone https://github.com/nst/JSONTestSuite.git
 
-Modify the `run_test.py` sources. There is a collection of JSON parsers that the test suite understand in a dictionary named `programs`. We must add a `pstore-json` key to the dictionary. The `commands` member of the new value should be the full path of the `pstore-json` tool.
+Modify the `run_test.py` sources. There is a collection of JSON parsers that the test suite understands in a dictionary named `programs`. We must add a `pstore-json` key to the dictionary. The `commands` member of the new value should be the full path of the `pstore-json` tool.
 
     programs = {
         "pstore-json": {
@@ -77,4 +77,4 @@ Modify the `run_test.py` sources. There is a collection of JSON parsers that the
             {
                  "url":"https://github.com/dominictarr/JSON.sh",
 
-Run the `run_test.py` tools. When complete the results can be views in `results/parsing.html`.
+Run the `run_test.py` tool. When complete, the results can be views in `results/parsing.html`.
