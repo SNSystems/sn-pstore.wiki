@@ -1,64 +1,73 @@
-# Autobahn WebSocket Test Suite
+# Test Suites
+
+## Table of Contents
+
+* [Autobahn WebSocket Test Suite](#autobahn-websocket-test-suite)
+    * [Configure the host](#configure-the-host)
+    * [Run the tests](#run-the-tests)
+    * [Inspecting the results](#inspecting-the-results)
+* [JSONTestSuite](#jsontestsuite)
+
+
+## Autobahn WebSocket Test Suite
 
 These notes describe use of the [Autobahn WebSocket protocol test suite](https://github.com/crossbario/autobahn-testsuite) to exercise and test the WebSocket implementation in the pstore-http library. 
 
-Create a directory to contain the test suite and results:
+### Configure the host
 
-    paul@ubuntu~$ mkdir wstest
-    paul@ubuntu~$ cd wstest
+Create a directory to contain the test suite configuration and results:
 
-Create a new virtualenv and install the Autobahn testsuite:
+    $ mkdir wstest
+    $ cd wstest
 
-    paul@ubuntu:~/wstest$ virtualenv venv
-    paul@ubuntu:~/wstest$ source venv/bin/activate
-    (wstest) paul@ubuntu:~/wstest$ pip install autobahntestsuite
+Create a directory for the configuration file:
 
-We now have the wstest tool:
+    $ mkdir config
 
-    (wstest) paul@ubuntu:~$ which wstest
-    /home/paul/wstest/bin/wstest
-    (wstest) paul@ubuntu:~$ wstest -a
-    Autobahn 0.10.9
-    AutobahnTestSuite 0.8.1
-    (wstest) paul@ubuntu:~$ 
-
-Create a configuration file `~/wstest/fuzzingclient.json`:
+Create a configuration file `wstest/config/fuzzingclient.json`:
 
     {
-        "outdir": "./report",
-        "servers": [ {
-            "agent": "pstore-httpd",
-            "url": "ws://127.0.0.1:8080"
-        } ],
+        "servers": [
+            { "url": "ws://host.docker.internal:8080" }
+        ],
+        "outdir": "./reports/clients",
         "cases": ["*"],
-        "exclude-cases": [],
+        "exclude-cases": [
+            "12.*",
+            "13.*"
+        ],
         "exclude-agent-cases": {}
     }
 
-This configures wstest so that it will exercise a server running on localhost and listening to port 8080 (the default for `pstore-httpd`).
+This configures wstest so that it will exercise a server running on the host machine and listening to port 8080 (the default for pstore-httpd). We exclude the tests in groups 12 and 13 since they exercise WebSocket compression which the library does not currently support.
+
+> Note that, at the time of writing, the pseudo DNS address `host.docker.internal` is only supported by Docker for Mac and Docker for Windows. On other platforms, please substitute the true IP address of the host machine.
 
 In a separate terminal, start pstore-httpd:
 
-    paul@ubuntu~$ pstore-httpd
+    $ pstore-httpd
     2019-04-19T16:42:57+0200 - http - info - initializing on port: 8080
     2019-04-19T16:42:57+0200 - http - info - starting server-loop
 
+### Run the tests
+
 Run the test suite:
 
-    (venv) paul@ubuntu:~/wstest$ wstest -m fuzzingclient
-    Using implicit spec file 'fuzzingclient.json'
-    Loading spec from /home/paul/wstest/fuzzingclient.json
-    
-    Using Twisted reactor class <class 'twisted.internet.epollreactor.EPollReactor'>
-    Using UTF8 Validator class <type 'wsaccel.utf8validator.Utf8Validator'>
-    Using XOR Masker classes <type 'wsaccel.xormask.XorMaskerNull'>
-    
-    Autobahn Fuzzing WebSocket Client (Autobahn Testsuite Version 0.8.1 / Autobahn Version 0.10.9)
-    Ok, will run 517 test cases against 1 servers
+    $ docker run -it --rm \
+        -v "${PWD}/config:/config" \
+        -v "${PWD}/reports":/reports \
+        --name fuzzingserver \
+        crossbario/autobahn-testsuite \
+        wstest \
+        --mode fuzzingclient \
+        --spec /config/fuzzingclient.json
 
-Once complete, there will be a directory full of files in `~/wstest/report` containg JSON and HTML result. Begin by opening `~/wstest/report/index.html`.
+### Inspecting the results
 
-# JSONTestSuite
+Once complete, there will be a directory full of files in `wstest/report` containing JSON and HTML results. Begin by opening `wstest/reports/clients/index.html`.
+
+
+## JSONTestSuite
 
 This note describes the use of [nst/JSONTestSuite]() to exercise and test the `pstore-json` library.
 
@@ -71,7 +80,7 @@ Modify the `run_test.py` sources. There is a collection of JSON parsers that the
     programs = {
         "pstore-json": {
             "url":"https://github.com/SNSystems/pstore/",
-            "commands": [ "/Users/paul//pstore/build_linux/bin/pstore-json" ]
+            "commands": [ "/Users/paul/pstore/build_linux/bin/pstore-json" ]
          },
          "Bash JSON.sh 2016-08-12":
             {
