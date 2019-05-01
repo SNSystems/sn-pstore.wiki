@@ -41,7 +41,7 @@ Create a configuration file `wstest/config/fuzzingclient.json`:
 
 This configures wstest so that it will exercise a server running on the host machine and listening to port 8080 (the default for pstore-httpd). We exclude the tests in groups 12 and 13 since they exercise WebSocket compression which the library does not currently support.
 
-> Note that, at the time of writing, the pseudo DNS address `host.docker.internal` is only supported by Docker for Mac and Docker for Windows. On other platforms, please substitute the true IP address of the host machine.
+> Note that, at the time of writing, the pseudo DNS address `host.docker.internal` is only supported by Docker for Mac and Docker for Windows. On other platforms, please substitute the true IP address of the host machine (see also [this Docker PR](https://github.com/docker/libnetwork/pull/2348)).
 
 In a separate terminal, start pstore-httpd:
 
