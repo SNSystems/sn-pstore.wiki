@@ -4,13 +4,15 @@
 
 The pstore broker contains two IPC routes:
 
-1. Transaction completion
+### Transaction Completion
 
   When a transaction completes, a message is sent to tell the broker to start the garbage collection process if it isn't already running. It is designed so that it won't block the compiler if busy. This has multiple listening threads and uses a simple "send and forget" (i.e. no handshakes), potentially lossy, protocol.
   
-2. User status
+### User Status
 
   Users (and developers) need to be able to monitor the broker and GC processes. Are the GC processes running? Are they waiting or collecting? It would also be nice to collect and present logs and performance data for information and debugging.
+
+  To illustrate one use case: some time ago, whilst working on the garbage collector, I would occasionally see "permission denied" errors from the Windows implementation. Because there are multiple processes and multiple threads in each of the processes, I wasn't able to fully understand the cause of these messages. Showing the logs being issued in real-time in a browser window should make it much simpler to fully understand the behavior of these tools.
   
   In contrast to the transaction messages, I'm using standard HTTP and WebSockets for this communication. That allows us to lean on a web browser to present all of this information and limits the amount of wheel re-invention.
   
