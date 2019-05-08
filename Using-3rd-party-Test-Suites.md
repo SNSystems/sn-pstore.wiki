@@ -66,6 +66,34 @@ Run the test suite:
 
 Once complete, there will be a directory full of files in `wstest/report` containing JSON and HTML results. Begin by opening `wstest/reports/clients/index.html`.
 
+To automate the process, a simple Python script can discover any failing tests:
+
+~~~~python
+#!/usr/bin/env python                                                                                                                                          
+from __future__ import print_function                                                                                                                          
+import fnmatch                                                                                                                                                 
+import json                                                                                                                                                    
+import os                                                                                                                                                      
+                                                                                                                                                               
+def results_files (path):                                                                                                                                      
+    for root, dirs, files in os.walk (path, topdown=True):                                                                                                     
+        for file_name in files:                                                                                                                                
+            if fnmatch.fnmatch (file_name, "pstore_httpd_case_*.json"):                                                                                        
+                yield os.path.join (root, file_name)                                                                                                           
+                                                                                                                                                               
+                                                                                                                                                               
+def failed_tests ():                                                                                                                                           
+    for path in results_files (os.getcwd ()):                                                                                                                  
+        with open (path) as f:                                                                                                                                 
+            result = json.load (f)                                                                                                                             
+            if result ['behavior'] == 'FAILED':                                                                                                                
+                yield path                                                                                                                                     
+                                                                                                                                                               
+                                                                                                                                                               
+if __name__ == '__main__':                                                                                                                                     
+    for p in failed_tests ():                                                                                                                                  
+        print (p)                                                                                                                                              
+~~~~
 
 ## JSONTestSuite
 
