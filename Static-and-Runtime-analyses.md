@@ -34,7 +34,7 @@ Assumes that the `cov-build` tool is on the path and that you have the project's
 
 # SonarCloud
 
-Assumes that the build-wrapper-macosx-x86 and sonar-scanner tools are on the PATH and that you've created a login token for the project.
+Assumes that the `build-wrapper-linux-x86-64` and `sonar-scanner` tools are on the PATH and that you've created a login token for the project.
 
     #!/bin/bash
     set -v
