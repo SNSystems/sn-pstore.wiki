@@ -92,16 +92,15 @@ def results_files (path):
                 yield os.path.join (root, file_name)                                                                                                           
                                                                                                                                                                
                                                                                                                                                                
-def failed_tests ():                                                                                                                                           
-    for path in results_files (os.getcwd ()):                                                                                                                  
-        with open (path) as f:                                                                                                                                 
-            result = json.load (f)                                                                                                                             
-            if result ['behavior'] == 'FAILED':                                                                                                                
-                yield path                                                                                                                                     
+def failed_tests (path):                                                                                                                                       
+    for json_file in results_files (path):                                                                                                                     
+        with open (json_file) as f:                                                                                                                            
+            if json.load (f) ['behavior'] == 'FAILED':                                                                                                         
+                yield json_file                                                                                                                                
                                                                                                                                                                
                                                                                                                                                                
 if __name__ == '__main__':                                                                                                                                     
-    for p in failed_tests ():                                                                                                                                  
+    for p in failed_tests (os.getcwd ()):                                                                                                                      
         print (p)                                                                                                                                              
 ~~~~
 
