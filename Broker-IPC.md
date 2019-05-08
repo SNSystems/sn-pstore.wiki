@@ -1,14 +1,25 @@
-# Broker IPC status
+# Table of Contents
 
-## What It's For
+* [What It's For](#what-its-for)                                                                                                                             
+    * [Transaction Completion](#transaction-completion)                                                                                                        
+    * [User Status](#user-status)                                                                                                                              
+* [HTTP/WebSockets Servers](#httpwebsockets-servers)                                                                                                         
+    * [Testing](#testing)                                                                                                                                      
+      * [Autobahn](#autobahn)                                                                                                                                  
+      * [httplint](#httplint)                                                                                                                                  
+      * [Unit Tests](#unit-tests)                                                                                                                              
+      * [KLEE](#klee)                                                                                                                                          
+      * [AFL](#afl)                                                                                                                                            
+
+# What It's For
 
 The pstore broker contains two IPC routes:
 
-### Transaction Completion
+## Transaction Completion
 
   When a transaction completes, a message is sent to tell the broker to start the garbage collection process if it isn't already running. It is designed so that it won't block the compiler if busy. This has multiple listening threads and uses a simple "send and forget" (i.e. no handshakes), potentially lossy, protocol.
   
-### User Status
+## User Status
 
   Users (and developers) need to be able to monitor the broker and GC processes. Are the GC processes running? Are they waiting or collecting? It would also be nice to collect and present logs and performance data for information and debugging.
 
@@ -17,7 +28,7 @@ The pstore broker contains two IPC routes:
   In contrast to the transaction messages, I'm using standard HTTP and WebSockets for this communication. That allows us to lean on a web browser to present all of this information and limits the amount of wheel re-invention.
   
 
-## HTTP/WebSockets Servers
+# HTTP/WebSockets Servers
 
 The basic implementation is now working and validated a 3rd party test suite. However, the test suite requires that the server simply echoes back the messages that it sent by the client. This, however, obviously isn't very useful. 
 
@@ -25,21 +36,21 @@ I need to implement the "message pump" which enables the server to push messages
 
 Secondly, as part of documenting the process for running the test suite, I upgraded to the latest version which is now reporting two failures in the handling of close messages. Hopefully they'll be easy to sort out.
 
-### Testing
+## Testing
 
-#### Autobahn
+### Autobahn
 
 I've [documented the process](Using-3rd-party-Test-Suites#autobahn-websocket-test-suite) for running the Autobahn WebSockets test suite, I'd be grateful if someone else could give this a try to ensure that the documentation makes sense.
 
-#### httplint
+### httplint
 
 Currently undocumented (but trivial to setup and use), I've used a simple HTTP conformance test [HTTPLint](https://github.com/jamesbursa/httplint.git).
 
-#### Unit Tests
+### Unit Tests
 
 There's a (quite limited) set of unit tests for the WebSockets server. This could be expanded but the code to assemble the request and disassemble the response isn't completely trivial so I don't want to go crazy with these. The Autobahn suite gives a pretty good level of basic confidence in the code.
 
-#### KLEE
+### KLEE
 
 This is a bit more complicated. The previous setup was a bit of a lash-up, but adequate. KLEE doesn't really come with any C++ support but I've been able to work around this without much trouble. There are a couple of changes to make:
 
@@ -55,6 +66,6 @@ This is a bit more complicated. The previous setup was a bit of a lash-up, but a
    
    So far, I've simply added an implementation of the needed functions directly into each test's driver code. However, this has now got to the point where I need to have a single "cxxlibrary" target which can be linked to all of the KLEE test programs. 
 
-#### AFL
+### AFL
 
 The networking code (both sending and receiving) is completely decoupled from the server code so that I can test the latter without using real sockets to do it. I'd like to be able to use AFL (or libfuzzer) to supplement KLEE for testing larger subsystems.
