@@ -1,4 +1,4 @@
-# Table of Contents
+###  Table of Contents
 
 * [What It's For](#what-its-for)                                                                                                                             
     * [Transaction Completion](#transaction-completion)                                                                                                        
