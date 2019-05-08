@@ -17,27 +17,33 @@ These notes describe use of the [Autobahn WebSocket protocol test suite](https:/
 
 Create a directory to contain the test suite configuration and results:
 
-    $ mkdir wstest
-    $ cd wstest
+~~~~bash
+$ mkdir wstest
+$ cd wstest
+~~~~
 
 Create a directory for the configuration file:
 
-    $ mkdir config
+~~~~bash
+$ mkdir config
+~~~~
 
 Create a configuration file `wstest/config/fuzzingclient.json`:
 
-    {
-        "servers": [
-            { "url": "ws://host.docker.internal:8080" }
-        ],
-        "outdir": "./reports/clients",
-        "cases": ["*"],
-        "exclude-cases": [
-            "12.*",
-            "13.*"
-        ],
-        "exclude-agent-cases": {}
-    }
+~~~~json
+{
+    "servers": [
+        { "url": "ws://host.docker.internal:8080" }
+    ],
+    "outdir": "./reports/clients",
+    "cases": ["*"],
+    "exclude-cases": [
+        "12.*",
+        "13.*"
+    ],
+    "exclude-agent-cases": {}
+}
+~~~~
 
 This configures wstest so that it will exercise a server running on the host machine and listening to port 8080 (the default for pstore-httpd). We exclude the tests in groups 12 and 13 since they exercise WebSocket compression which the library does not currently support.
 
@@ -45,22 +51,26 @@ This configures wstest so that it will exercise a server running on the host mac
 
 In a separate terminal, start pstore-httpd:
 
-    $ pstore-httpd
-    2019-04-19T16:42:57+0200 - http - info - initializing on port: 8080
-    2019-04-19T16:42:57+0200 - http - info - starting server-loop
+~~~~bash
+$ pstore-httpd
+2019-04-19T16:42:57+0200 - http - info - initializing on port: 8080
+2019-04-19T16:42:57+0200 - http - info - starting server-loop
+~~~~
 
 ### Run the tests
 
 Run the test suite:
 
-    $ docker run -it --rm \
-        -v "${PWD}/config:/config" \
-        -v "${PWD}/reports":/reports \
-        --name fuzzingserver \
-        crossbario/autobahn-testsuite \
-        wstest \
-        --mode fuzzingclient \
-        --spec /config/fuzzingclient.json
+~~~~bash
+$ docker run -it --rm \
+    -v "${PWD}/config:/config" \
+    -v "${PWD}/reports":/reports \
+    --name fuzzingserver \
+    crossbario/autobahn-testsuite \
+    wstest \
+    --mode fuzzingclient \
+    --spec /config/fuzzingclient.json
+~~~~
 
 ### Inspecting the results
 
@@ -101,17 +111,21 @@ This note describes the use of [nst/JSONTestSuite]() to exercise and test the `p
 
 Clone the JSONTestSuite repository:
 
-    paul@ubuntu:~$ git clone https://github.com/nst/JSONTestSuite.git
+~~~~bash
+$ git clone https://github.com/nst/JSONTestSuite.git
+~~~~
 
 Modify the `run_test.py` sources. There is a collection of JSON parsers that the test suite understands in a dictionary named `programs`. We must add a `pstore-json` key to the dictionary. The `commands` member of the new value should be the full path of the `pstore-json` tool.
 
-    programs = {
-        "pstore-json": {
-            "url":"https://github.com/SNSystems/pstore/",
-            "commands": [ "/Users/paul/pstore/build_linux/bin/pstore-json" ]
-         },
-         "Bash JSON.sh 2016-08-12":
-            {
-                 "url":"https://github.com/dominictarr/JSON.sh",
+~~~~python
+programs = {
+    "pstore-json": {
+        "url":"https://github.com/SNSystems/pstore/",
+        "commands": [ "/Users/paul/pstore/build_linux/bin/pstore-json" ]
+     },
+     "Bash JSON.sh 2016-08-12":
+        {
+             "url":"https://github.com/dominictarr/JSON.sh",
+~~~~
 
 Run the `run_test.py` tool. When complete, the results can be views in `results/parsing.html`.
