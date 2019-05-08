@@ -1,19 +1,18 @@
-# Test Suites
+### Table of Contents
 
-## Table of Contents
+* [Autobahn WebSocket Test Suite](#autobahn-websocket-test-suite)                                                                                              
+  * [Configure the host](#configure-the-host)                                                                                                                  
+  * [Start pstore\-httpd](#start-pstore-httpd)                                                                                                                 
+  * [Run the tests](#run-the-tests)                                                                                                                            
+  * [Inspecting the results](#inspecting-the-results)                                                                                                          
+* [JSONTestSuite](#jsontestsuite)                                                                                                                              
 
-* [Autobahn WebSocket Test Suite](#autobahn-websocket-test-suite)
-    * [Configure the host](#configure-the-host)
-    * [Run the tests](#run-the-tests)
-    * [Inspecting the results](#inspecting-the-results)
-* [JSONTestSuite](#jsontestsuite)
 
-
-## Autobahn WebSocket Test Suite
+# Autobahn WebSocket Test Suite
 
 These notes describe use of the [Autobahn WebSocket protocol test suite](https://github.com/crossbario/autobahn-testsuite) to exercise and test the WebSocket implementation in the pstore-http library. 
 
-### Configure the host
+## Configure the host
 
 Create a directory to contain the test suite configuration and results:
 
@@ -49,6 +48,8 @@ This configures wstest so that it will exercise a server running on the host mac
 
 > Note that, at the time of writing, the pseudo DNS address `host.docker.internal` — which acts as a proxy for the host’s IP address — is only supported by Docker for Mac and Docker for Windows. On other platforms, please substitute the true IP address of the host machine (see also [this Docker PR](https://github.com/docker/libnetwork/pull/2348)).
 
+## Start pstore-httpd
+
 In a separate terminal, start pstore-httpd:
 
 ~~~~bash
@@ -57,7 +58,7 @@ $ pstore-httpd
 2019-04-19T16:42:57+0200 - http - info - starting server-loop
 ~~~~
 
-### Run the tests
+## Run the tests
 
 Run the test suite:
 
@@ -72,7 +73,7 @@ $ docker run -it --rm \
     --spec /config/fuzzingclient.json
 ~~~~
 
-### Inspecting the results
+## Inspecting the results
 
 Once complete, there will be a directory full of files in `wstest/report` containing JSON and HTML results. Begin by opening `wstest/reports/clients/index.html`.
 
@@ -104,7 +105,7 @@ if __name__ == '__main__':
         print (p)                                                                                                                                              
 ~~~~
 
-## JSONTestSuite
+# JSONTestSuite
 
 This note describes the use of [nst/JSONTestSuite]() to exercise and test the `pstore-json` library.
 
