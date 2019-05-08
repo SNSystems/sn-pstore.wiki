@@ -68,6 +68,8 @@ Assumes that the `build-wrapper-linux-x86-64` and `sonar-scanner` tools are on t
 
 # KLEE
 
+Before starting, take a look at the [official documentation](https://klee.github.io).
+
     $ docker pull klee/klee
     $ docker run --rm -ti \
         --ulimit='stack=-1:-1' \
