@@ -78,7 +78,7 @@ Assumes that the build-wrapper-macosx-x86 and sonar-scanner tools are on the PAT
 
 The version of cmake that's included in the klee docker image is too old to build pstore so we must remove it and install a new one:
 
-1. Remove the old version:
+1. Remove the old version of CMake:
 
        $ sudo apt remove cmake
        $ sudo apt purge --auto-remove cmake
