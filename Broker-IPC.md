@@ -30,7 +30,14 @@ The pstore broker contains two IPC routes:
 
 # HTTP/WebSockets Servers
 
-The basic implementation is now working and validated a 3rd party test suite. However, the test suite requires that the server simply echoes back the messages that it sent by the client. This, however, obviously isn't very useful. 
+The basic implementation is now working and validated a 3rd party test suite. However, the WebSockets test suite requires that the server simply echoes back the messages that it sent by the client. This, however, obviously isn't very useful. 
+
+At the moment you can point a browser at two simple URLs:
+
+- `http://localhost:8080/index.html`. The server will respond with a very simple static page.
+- `http://localhost:8080/index2.html`. In addition to the static content above, page will cause the brower to open a socket to the server, send it a message, and modify one of the page elements to contain the response received.
+
+These two are very basic at the moment, but are intended to validate that I have the basic implementation working in the brower.
 
 I need to implement the "message pump" which enables the server to push messages to its clients. I'm hoping that [HTTP/1.1 "KeepAlive"](https://developer.mozilla.org/en-US/docs/Web/HTTP/Connection_management_in_HTTP_1.x) support will "fall out" of this work so that the server conforms a little more closely to the specification.
 
