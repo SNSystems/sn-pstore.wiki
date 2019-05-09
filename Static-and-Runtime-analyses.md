@@ -36,7 +36,7 @@ curl \
 
 # SonarCloud
 
-Assumes that the `build-wrapper-linux-x86-64` and `sonar-scanner` tools are on the PATH and that you've created a login token for the project.
+Assumes that the `build-wrapper-linux-x86-64` (downloaded from [here](https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip )) and `sonar-scanner` tools are on the PATH and that you've created a login token for the project.
 
 ~~~~bash
 #!/bin/bash
