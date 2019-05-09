@@ -99,10 +99,12 @@ The version of cmake that's included in the klee docker image is too old to buil
 
 ## Running the KLEE tests
 
-    $ cd <path-to-pstore>
-    $ ./utils/make_build.py -o build_klee \
-        -D PSTORE_BITCODE=Yes \
-        -D PSTORE_DISABLE_UINT128_T=Yes \
-        -D CMAKE_C_COMPILER=clang \
-        -D CMAKE_CXX_COMPILER=clang++
-    $ make -j 4 -C build_klee pstore-klee-run-all
+~~~~bash
+$ cd /home/klee/pstore
+$ ./utils/make_build.py -o build_klee \
+    -D PSTORE_BITCODE=Yes \
+    -D PSTORE_DISABLE_UINT128_T=Yes \
+    -D CMAKE_C_COMPILER=clang \
+    -D CMAKE_CXX_COMPILER=clang++
+$ make -j 4 -C build_klee pstore-klee-run-all
+~~~~
