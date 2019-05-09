@@ -32,7 +32,7 @@ The pstore broker contains two IPC routes:
 
 The basic implementation is now working and validated a 3rd party test suite. However, the WebSockets test suite requires that the server simply echoes back the messages that it sent by the client. This, however, obviously isn't very useful. 
 
-At the moment you can point a browser at two simple URLs:
+After starting the pstore-httpd server, you can point a browser at two simple URLs:
 
 - `http://localhost:8080/index.html`. The server will respond with a very simple static page.
 - `http://localhost:8080/index2.html`. In addition to the static content above, page will cause the brower to open a socket to the server, send it a message, and modify one of the page elements to contain the response received.
@@ -59,7 +59,7 @@ There's a (quite limited) set of unit tests for the WebSockets server. This coul
 
 ### KLEE
 
-This is a bit more complicated. The previous setup was a bit of a lash-up, but adequate. KLEE doesn't really come with any C++ support but I've been able to work around this without much trouble. There are a couple of changes to make:
+This is a bit more complicated. The previous setup was a bit of a lash-up, but adequate (and its use is [documented here](../Static-and-Runtime-analyses#klee)). KLEE doesn't really come with any C++ support but I've been able to work around this without much trouble. There are a couple of changes to make:
 
 1. Decoupling the "no-exceptions" mode from LLVM. 
 
