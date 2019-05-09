@@ -16,55 +16,59 @@ If clang-tidy is on the path, the host compiler is either clang or gcc and the h
 
 Assumes that the `cov-build` tool is on the path and that you have the project's token value.
 
-    #!/bin/bash
-    # stop on first error
-    set -e
-    set -o verbose
+~~~~bash
+#!/bin/bash
+# stop on first error
+set -e
+set -o verbose
 
-    ./utils/make_build.py -G Ninja -D PSTORE_EXAMPLES=Yes -o build_coverity
-    cd build_coverity
-    cov-build --dir cov-int ninja
-    tar czvf pstore.tgz cov-int
-    curl \
-        --form token=<token> \
-        --form email=<your-e-mail> \
-        --form file=@pstore.tgz \
-        --form version=`git rev-parse HEAD` \
-        https://scan.coverity.com/builds?project=SNSystems%2Fpstore
+./utils/make_build.py -G Ninja -D PSTORE_EXAMPLES=Yes -o build_coverity
+cd build_coverity
+cov-build --dir cov-int ninja
+tar czvf pstore.tgz cov-int
+curl \
+    --form token=<token> \
+    --form email=<your-e-mail> \
+    --form file=@pstore.tgz \
+    --form version=`git rev-parse HEAD` \
+    https://scan.coverity.com/builds?project=SNSystems%2Fpstore
+~~~~
 
 # SonarCloud
 
 Assumes that the `build-wrapper-linux-x86-64` and `sonar-scanner` tools are on the PATH and that you've created a login token for the project.
 
-    #!/bin/bash
-    set -v
-    set -e
+~~~~bash
+#!/bin/bash
+set -v
+set -e
 
-    THREADS=4
-    BUILD=build_sonar
-    OUT_DIR=bw-output
+THREADS=4
+BUILD=build_sonar
+OUT_DIR=bw-output
 
-    ./utils/make_build.py -G "Unix Makefiles" -o $BUILD -D PSTORE_COVERAGE=Yes
+./utils/make_build.py -G "Unix Makefiles" -o $BUILD -D PSTORE_COVERAGE=Yes
 
-    # If not using Linux, replace with the appropriate build wrapper tool.
-    build-wrapper-linux-x86-64 --out-dir $OUT_DIR make -C $BUILD -j $THREADS clean all
+# If not using Linux, replace with the appropriate build wrapper tool.
+build-wrapper-linux-x86-64 --out-dir $OUT_DIR make -C $BUILD -j $THREADS clean all
 
-    pushd build_sonar
-    find . -name \*.gcno -exec gcov {} \;
-    popd
+pushd build_sonar
+find . -name \*.gcno -exec gcov {} \;
+popd
 
-    sonar-scanner -X \
-       -Dsonar.cfamily.gcov.reportsPath=$BUILD \
-       -Dsonar.projectKey=SNSystems_pstore \
-       -Dsonar.projectVersion=`git rev-parse HEAD` \
-       -Dsonar.host.url=https://sonarcloud.io \
-       -Dsonar.cfamily.threads=$THREADS \
-       -Dsonar.cfamily.build-wrapper-output=$OUT_DIR \
-       -Dsonar.organization=snsystems \
-       -Dsonar.sources=. \
-       -Dsonar.exclusions='build_*/**/*,3rd_party/**/*' \
-       -Dsonar.cpd.exclusions='unittests/**/*,examples/**/*' \
-       -Dsonar.login=<your-login>
+sonar-scanner -X \
+   -Dsonar.cfamily.gcov.reportsPath=$BUILD \
+   -Dsonar.projectKey=SNSystems_pstore \
+   -Dsonar.projectVersion=`git rev-parse HEAD` \
+   -Dsonar.host.url=https://sonarcloud.io \
+   -Dsonar.cfamily.threads=$THREADS \
+   -Dsonar.cfamily.build-wrapper-output=$OUT_DIR \
+   -Dsonar.organization=snsystems \
+   -Dsonar.sources=. \
+   -Dsonar.exclusions='build_*/**/*,3rd_party/**/*' \
+   -Dsonar.cpd.exclusions='unittests/**/*,examples/**/*' \
+   -Dsonar.login=<your-login>
+~~~~
 
 # KLEE
 
