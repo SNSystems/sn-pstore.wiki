@@ -1,12 +1,12 @@
-Table of Contents
-=================
+## Table of Contents
 
 * [clang\-tidy](#clang-tidy)
 * [Coverity](#coverity)
 * [SonarCloud](#sonarcloud)
 * [KLEE](#klee)
   * [Configuring the container](#configuring-the-container)
-  * [Running the KLEE tests](#running-the-klee-tests)
+  * [Running CMake](#running-cmake)
+  * [Running KLEE](#running-klee)
 
 # clang-tidy
 
@@ -46,6 +46,7 @@ set -e
 THREADS=4
 BUILD=build_sonar
 OUT_DIR=bw-output
+LOGIN=<your-login>
 
 ./utils/make_build.py -G "Unix Makefiles" -o $BUILD -D PSTORE_COVERAGE=Yes
 
@@ -67,18 +68,21 @@ sonar-scanner -X \
    -Dsonar.sources=. \
    -Dsonar.exclusions='build_*/**/*,3rd_party/**/*' \
    -Dsonar.cpd.exclusions='unittests/**/*,examples/**/*' \
-   -Dsonar.login=<your-login>
+   -Dsonar.login=$LOGIN
 ~~~~
 
 # KLEE
 
 Before starting, take a look at the [official documentation](https://klee.github.io).
 
-    $ docker pull klee/klee
-    $ docker run --rm -ti \
-        --ulimit='stack=-1:-1' \
-        -v <path-to-pstore>:/home/klee/pstore \
-        klee/klee
+~~~~bash
+$ cd <path-to-pstore>
+$ docker pull klee/klee:1.4.0
+$ docker run --rm -ti \
+    --ulimit="stack=-1:-1" \
+    -v "$(PWD):/home/klee/pstore" \
+    klee/klee:1.4.0
+~~~~
 
 ## Configuring the container
 
@@ -86,25 +90,43 @@ The version of cmake that's included in the klee docker image is too old to buil
 
 1. Remove the old version of CMake:
 
-       $ sudo apt remove cmake
-       $ sudo apt purge --auto-remove cmake
+   ~~~~bash
+   $ sudo apt remove cmake
+   $ sudo apt purge --auto-remove cmake
+   ~~~~
 
 2. Go to the official CMake webpage, then download and extract, and install a more recent version:
+3. 
+   ~~~~bash
+   $ sudo apt install wget
+   $ wget https://github.com/Kitware/CMake/releases/download/v3.13.1/cmake-3.13.1-Linux-x86_64.sh
+   $ sudo mkdir /opt/cmake
+   $ sudo sh cmake-3.13.1-Linux-x86_64.sh --prefix=/opt/cmake
+   $ export PATH=/opt/cmake/cmake-3.13.1-Linux-x86_64/bin/:$PATH
+   ~~~~
 
-       $ sudo apt install wget
-       $ wget https://github.com/Kitware/CMake/releases/download/v3.13.1/cmake-3.13.1-Linux-x86_64.sh
-       $ sudo mkdir /opt/cmake
-       $ sudo sh cmake-3.13.1-Linux-x86_64.sh --prefix=/opt/cmake
-       $ export PATH=/opt/cmake/cmake-3.13.1-Linux-x86_64/bin/:$PATH
+## Running CMake
 
-## Running the KLEE tests
+We must run cmake with some additional switches to configure the build properly when running KLEE:
 
 ~~~~bash
 $ cd /home/klee/pstore
 $ ./utils/make_build.py -o build_klee \
+    -D PSTORE_EXCEPTIONS=No \
     -D PSTORE_BITCODE=Yes \
-    -D PSTORE_DISABLE_UINT128_T=Yes \
-    -D CMAKE_C_COMPILER=clang \
-    -D CMAKE_CXX_COMPILER=clang++
+    -D PSTORE_DISABLE_UINT128_T=Yes
+~~~~
+
+These options have the following effect:
+
+Option | Description
+------------ | -------------
+`PSTORE_EXCEPTIONS=No` | This option controls whether exceptions are enabled in the pstore build. KLEE doesn't have full exception-handling support, so we compile without. (Note that exceptions are always disabled when building pstore inside LLVM.)
+`PSTORE_BITCODE=Yes` | Enables an additional set of targets for the pstore libraries which are compiled to LLVM bitcode as required by KLEE.
+`PSTORE_DISABLE_UINT128_T=Yes` | In a standard build, pstore uses the compiler’s native `__int128_t` support if available (as it is in the KLEE clang build). However, we'd like to test our internal implementation. This switch disables use of the native type.
+
+## Running KLEE
+
+~~~~bash
 $ make -j 4 -C build_klee pstore-klee-run-all
 ~~~~
