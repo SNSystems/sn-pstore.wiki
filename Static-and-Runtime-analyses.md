@@ -151,7 +151,8 @@ $ make -j 4 -C build_klee pstore-klee-run-all
       -D CMAKE_CXX_COMPILER=$(which afl-clang++) \
       -D CMAKE_C_COMPILER=$(which afl-clang) \
       -D PSTORE_POSIX_SMALL_FILES=Yes \
-      -D PSTORE_CRC_CHECKS_ENABLED=No
+      -D PSTORE_CRC_CHECKS_ENABLED=No \
+      -D PSTORE_SIGNATURE_CHECKS_ENABLED=No
   $ ninja -C build_fuzz
   ~~~~
   
@@ -159,7 +160,8 @@ Note that we're explicitly setting two variables in the pstore build: `PSTORE_PO
 
 - `PSTORE_POSIX_SMALL_FILES` forces pstore to create files that are large enough for just the data that they contain. When this setting is off, store files extent to the next "segment" boundary so are always a multiple of 4Mb. This mimics the behavior of the Windows memory manager on POSIX platforms. 
 - Setting the `PSTORE_CRC_CHECKS_ENABLED` variable to off weakens an early integrity check that the library performs on the validity of some of the file’s data structures. This provides an easier and more effective target for AFL to fuzz.
-  
+- `PSTORE_SIGNATURE_CHECKS_ENABLED` is similar to the CRC-checks setting. Some of the file's data structures contain magic signature values which are used to check that the data appears to be reasonable. Disabling these checks makes for more effective fuzzing.
+
 ## Fuzzing pstore binaries
 
 ### pstore-write
@@ -177,8 +179,7 @@ $ ../bin/pstore-write -a k,v input/db.db
 Run the fuzzer:
 
 ~~~~bash
-$ afl-fuzz -i input -o output -t 200 -- \
-    ../bin/pstore-write -a key,value @@
+$ afl-fuzz -i input -o output -- ../bin/pstore-write -a key,value @@
 ~~~~
 
 When you can’t reproduce a crash found by afl-fuzz, the most likely cause is
