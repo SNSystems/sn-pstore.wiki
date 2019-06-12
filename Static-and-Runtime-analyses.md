@@ -167,19 +167,18 @@ Note that we're explicitly setting two variables in the pstore build: `PSTORE_PO
 Create the initial test case:
 
 ~~~~bash
-$ mkdir corpus
+$ cd build_fuzz
+$ mkdir afl
+$ cd afl
 $ mkdir input
-$ build_fuzz/bin/pstore-write corpus/input/db.db
+$ ../bin/pstore-write -a k,v input/db.db
 ~~~~
 
 Run the fuzzer:
 
 ~~~~bash
-$ afl-fuzz -i corpus/input/ \
-    -o corpus/output/ \
-    -t 200 \
-    -- \
-    ./build_fuzz/bin/pstore-write -a key,value @@
+$ afl-fuzz -i input -o output -t 200 -- \
+    ../bin/pstore-write -a key,value @@
 ~~~~
 
 When you can’t reproduce a crash found by afl-fuzz, the most likely cause is
@@ -194,9 +193,6 @@ $( ulimit -Sv $[LIMIT_MB << 10]; ./build_fuzz/bin/pstore-write -a key,value ... 
 
 ~~~~bash
 afl-fuzz -x /usr/share/afl/dictionaries/json.dict \
-    -i corpus/input/ \
-    -o corpus/output/ \
-    -t 200 \
-    -- \
+    -i input -o output -t 200 -- \
     ./build_fuzz/pstore-json @@
 ~~~~
