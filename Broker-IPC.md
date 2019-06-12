@@ -35,7 +35,7 @@ The basic implementation is now working and validated by a 3rd party test suite.
 After starting the pstore-httpd server, you can point a browser at two simple URLs:
 
 - `http://localhost:8080/index.html`. The server will respond with a very simple static page.
-- `http://localhost:8080/index2.html`. In addition to the static content above, page will cause the brower to open a socket to the server, send it a message, and modify one of the page elements to contain the response received.
+- `http://localhost:8080/index2.html`. In addition to the static content above, page will cause the browser to open a socket to the server, send it a message, and modify one of the page elements to contain the response received.
 
 These two are very basic at the moment, but are intended to validate that I have the basic implementation working in the brower.
 
