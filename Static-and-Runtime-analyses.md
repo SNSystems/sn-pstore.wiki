@@ -7,6 +7,10 @@
   * [Configuring the container](#configuring-the-container)
   * [Running CMake](#running-cmake)
   * [Running KLEE](#running-klee)
+* [AFL Fuzzer](#afl-fuzzer)
+  * [Fuzzing pstore binaries](#fuzzing-pstore-binaries)
+    * [pstore\-write](#pstore-write)
+    * [pstore\-json](#pstore-json)
 
 # clang-tidy
 
@@ -129,4 +133,70 @@ Option | Description
 
 ~~~~bash
 $ make -j 4 -C build_klee pstore-klee-run-all
+~~~~
+
+# AFL Fuzzer
+
+1. Install [AFL](http://lcamtuf.coredump.cx/afl/)
+
+  ~~~~bash
+  $ sudo apt install afl-clang
+  ~~~~
+
+2. Build pstore using the AFL compiler
+
+  ~~~~bash
+  $ ./utils/make_build.py -G Ninja \
+      -o build_fuzz \
+      -D CMAKE_CXX_COMPILER=$(which afl-clang++) \
+      -D CMAKE_C_COMPILER=$(which afl-clang) \
+      -D PSTORE_POSIX_SMALL_FILES=Yes \
+      -D PSTORE_CRC_CHECKS_ENABLED=No
+  $ ninja -C build_fuzz
+  ~~~~
+  
+Note that we're explicitly setting two variables in the pstore build: `PSTORE_POSIX_SMALL_FILES` and `PSTORE_CRC_CHECKS_ENABLED`. 
+
+- `PSTORE_POSIX_SMALL_FILES` forces pstore to create files that are large enough for just the data that they contain. When this setting is off, store files extent to the next "segment" boundary so are always a multiple of 4Mb. This mimics the behavior of the Windows memory manager on POSIX platforms. 
+- Setting the `PSTORE_CRC_CHECKS_ENABLED` variable to off weakens an early integrity check that the library performs on the validity of some of the file’s data structures. This provides an easier and more effective target for AFL to fuzz.
+  
+## Fuzzing pstore binaries
+
+### pstore-write
+
+Create the initial test case:
+
+~~~~bash
+$ mkdir corpus
+$ mkdir input
+$ build_fuzz/bin/pstore-write corpus/input/db.db
+~~~~
+
+Run the fuzzer:
+
+~~~~bash
+$ afl-fuzz -i corpus/input/ \
+    -o corpus/output/ \
+    -t 200 \
+    -- \
+    ./build_fuzz/bin/pstore-write -a key,value @@
+~~~~
+
+When you can’t reproduce a crash found by afl-fuzz, the most likely cause is
+that you are not setting the same memory limit as used by the tool. Try:
+
+~~~~bash
+$ LIMIT_MB=50
+$( ulimit -Sv $[LIMIT_MB << 10]; ./build_fuzz/bin/pstore-write -a key,value ... )
+~~~~
+
+### pstore-json
+
+~~~~bash
+afl-fuzz -x /usr/share/afl/dictionaries/json.dict \
+    -i corpus/input/ \
+    -o corpus/output/ \
+    -t 200 \
+    -- \
+    ./build_fuzz/pstore-json @@
 ~~~~
