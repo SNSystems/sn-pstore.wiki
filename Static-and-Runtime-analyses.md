@@ -10,6 +10,7 @@
 * [AFL Fuzzer](#afl-fuzzer)
   * [Fuzzing pstore binaries](#fuzzing-pstore-binaries)
     * [pstore\-write](#pstore-write)
+    * [pstore\-dump](#pstore-dump)
     * [pstore\-json](#pstore-json)
 
 # clang-tidy
@@ -188,6 +189,24 @@ that you are not setting the same memory limit as used by the tool. Try:
 ~~~~bash
 $ LIMIT_MB=50
 $( ulimit -Sv $[LIMIT_MB << 10]; ./build_fuzz/bin/pstore-write -a key,value ... )
+~~~~
+
+### pstore-dump
+
+Create an initial test case as above:
+
+~~~~bash
+$ cd build_fuzz
+$ mkdir afl
+$ cd afl
+$ mkdir input
+$ ../bin/pstore-write -a k,v input/db.db
+~~~~
+
+Run the fuzzer:
+
+~~~~bash
+$ afl-fuzz -i input -o output -- ../bin/pstore-dump --all @@
 ~~~~
 
 ### pstore-json
