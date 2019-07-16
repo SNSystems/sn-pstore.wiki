@@ -101,7 +101,7 @@ The version of cmake that's included in the klee docker image is too old to buil
    ~~~~
 
 2. Go to the official CMake webpage, then download and extract, and install a more recent version:
-3. 
+
    ~~~~bash
    $ sudo apt install wget
    $ wget https://github.com/Kitware/CMake/releases/download/v3.13.1/cmake-3.13.1-Linux-x86_64.sh
