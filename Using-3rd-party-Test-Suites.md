@@ -128,4 +128,4 @@ programs = {
              "url":"https://github.com/dominictarr/JSON.sh",
 ~~~~
 
-Run the `run_test.py` tool. When complete, the results can be views in `results/parsing.html`.
+Run the `run_test.py` tool. When complete, the results can be viewed in `results/parsing.html`.
