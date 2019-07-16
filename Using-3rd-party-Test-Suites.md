@@ -107,7 +107,7 @@ if __name__ == '__main__':
 
 # JSONTestSuite
 
-This note describes the use of [nst/JSONTestSuite]() to exercise and test the `pstore-json` library.
+This note describes the use of [nst/JSONTestSuite](https://github.com/nst/JSONTestSuite) to exercise and test the `pstore-json` library.
 
 Clone the JSONTestSuite repository:
 
