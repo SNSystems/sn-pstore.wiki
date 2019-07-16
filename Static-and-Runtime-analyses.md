@@ -188,7 +188,7 @@ that you are not setting the same memory limit as used by the tool. Try:
 
 ~~~~bash
 $ LIMIT_MB=50
-$( ulimit -Sv $[LIMIT_MB << 10]; ./build_fuzz/bin/pstore-write -a key,value ... )
+$ ( ulimit -Sv $[LIMIT_MB << 10]; ./build_fuzz/bin/pstore-write -a key,value ... )
 ~~~~
 
 ### pstore-dump
