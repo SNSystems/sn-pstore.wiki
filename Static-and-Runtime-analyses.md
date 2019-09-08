@@ -53,7 +53,7 @@ BUILD=build_sonar
 OUT_DIR=bw-output
 LOGIN=<your-login>
 
-./utils/make_build.py -G "Unix Makefiles" -o $BUILD -D PSTORE_COVERAGE=Yes
+./utils/make_build.py -G "Unix Makefiles" -o $BUILD -D PSTORE_COVERAGE=Yes -D PSTORE_EXAMPLES=Yes
 
 # If not using Linux, replace with the appropriate build wrapper tool.
 build-wrapper-linux-x86-64 --out-dir $OUT_DIR make -C $BUILD -j $THREADS clean all
