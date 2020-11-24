@@ -1,4 +1,4 @@
-This are the configure options:
+These are the configure options:
 
 | Name                            | Description                                                                  |
 | ------------------------------- | ---------------------------------------------------------------------------- | 
@@ -9,3 +9,4 @@ This are the configure options:
 | PSTORE_VALGRIND                 | Run unit tests using Valgrind (if available).                                |
 | PSTORE_COVERAGE                 | Enable generation of coverage reports.                                       |
 | PSTORE_DISABLE_UINT128_T        | Disable support for __uint128_t.                                             |
+| PSTORE_CLANG_TIDY_ENABLED       | Enable generation of clang-tidy targets.                                     |
