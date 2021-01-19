@@ -1,6 +1,6 @@
 ###  Table of Contents
 
-* [What It's For](#what-its-for)                                                                                                                             
+* [What It’s For](#what-its-for)                                                                                                                             
     * [Transaction Completion](#transaction-completion)                                                                                                        
     * [User Status](#user-status)                                                                                                                              
 * [HTTP/WebSockets Servers](#httpwebsockets-servers)                                                                                                         
@@ -11,9 +11,11 @@
       * [KLEE](#klee)                                                                                                                                          
       * [AFL](#afl)                                                                                                                                            
 
-# What It's For
+# What It’s For
 
 The pstore broker contains two IPC routes:
+
+![ipc](https://raw.githubusercontent.com/wiki/SNSystems/pstore/images/ipc.svg)
 
 ## Transaction Completion
 
