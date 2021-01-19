@@ -24,11 +24,11 @@ Since committing a transaction results in “dead” data in the file, it seems 
 
 The broker’s primary function is to manage the process responsible for garbage collection for a specific pstore file.
 
-To do this we have a named communication pipe to which pstore clients write when a transaction is committed, and to which the broker listens. When a "commit" message is received, the broker starts the GC process; subsequent messages about commits to the same file are ignored until the GC process exits.
+To do this we have a named communication pipe to which pstore clients write when a transaction is committed, and to which the broker listens. When a “commit” message is received, the broker starts the GC process; subsequent messages about commits to the same file are ignored until the GC process exits.
 
 Suplementary to this, the broker also acts as a means for us to see what’s going on in these, otherwise invisible, background processes.
 
-Whilst the garbage collector runs, it pushes feedback to the broker to describe its state (*note that this part is not yet implemented.*) The GC initially idles, waiting for the pstore file to become quiescent: when no processes are reading from or writing to the file. It then begins to copy the live data. If the file is accessed during the copy, we abandon it and return to the initial idle state.
+Whilst the garbage collector runs, it pushes feedback to the broker to describe its state (*note that this part is not yet implemented*). The GC initially idles, waiting for the pstore file to become quiescent: when no processes are reading from or writing to the file. It then begins to copy the live data. If the file is accessed during the copy, we abandon it and return to the initial idle state.
 
 A tool such as the pstore-broker-ui can subscribe to this data to display real-time progress to the user.
 
