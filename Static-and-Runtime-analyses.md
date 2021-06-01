@@ -91,45 +91,23 @@ sonar-scanner -X \
 Before starting, take a look at the [official documentation](https://klee.github.io).
 
 ~~~~bash
-$ cd <path-to-pstore>
-$ docker pull klee/klee:1.4.0
-$ docker run --rm -ti \
-    --ulimit="stack=-1:-1" \
-    -v "$(PWD):/home/klee/pstore" \
-    klee/klee:1.4.0
+cd <path-to-pstore>
+docker pull klee/klee:2.2
+docker run --rm -ti --ulimit="stack=-1:-1" -v "$(PWD):/home/klee/pstore" klee/klee:2.2
 ~~~~
-
-## Configuring the container
-
-The version of cmake that's included in the klee docker image is too old to build pstore so we must remove it and install a new one:
-
-1. Remove the old version of CMake:
-
-   ~~~~bash
-   $ sudo apt remove cmake
-   $ sudo apt purge --auto-remove cmake
-   ~~~~
-
-2. Go to the official CMake webpage, then download and extract, and install a more recent version:
-
-   ~~~~bash
-   $ sudo apt install wget
-   $ wget https://github.com/Kitware/CMake/releases/download/v3.13.1/cmake-3.13.1-Linux-x86_64.sh
-   $ sudo mkdir /opt/cmake
-   $ sudo sh cmake-3.13.1-Linux-x86_64.sh --prefix=/opt/cmake
-   $ export PATH=/opt/cmake/cmake-3.13.1-Linux-x86_64/bin/:$PATH
-   ~~~~
 
 ## Running CMake
 
 We must run cmake with some additional switches to configure the build properly when running KLEE:
 
 ~~~~bash
-$ cd /home/klee/pstore
-$ ./utils/make_build.py -o build_klee \
-    -D PSTORE_EXCEPTIONS=No \
-    -D PSTORE_BITCODE=Yes \
-    -D PSTORE_DISABLE_UINT128_T=Yes
+cd /home/klee/pstore
+./utils/make_build.py -o build_klee                 \
+                      -D CMAKE_C_COMPILER=clang     \
+                      -D CMAKE_CXX_COMPILER=clang++ \
+                      -D PSTORE_EXCEPTIONS=No       \
+                      -D PSTORE_BITCODE=Yes         \
+                      -D PSTORE_DISABLE_UINT128_T=Yes
 ~~~~
 
 These options have the following effect:
@@ -143,7 +121,7 @@ Option | Description
 ## Running KLEE
 
 ~~~~bash
-$ make -j 4 -C build_klee pstore-klee-run-all
+make -j 4 -C build_klee pstore-klee-run-all
 ~~~~
 
 # AFL Fuzzer
